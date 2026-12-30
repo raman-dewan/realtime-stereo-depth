@@ -1,0 +1,6 @@
+method,ms_1_thread,ms_2_threads
+this project,37.2,22.6
+OpenCV HH,49.6,49.6
+OpenCV HH4,41.3,25.4
+OpenCV SGBM,29.2,29.3
+OpenCV 3WAY,21.0,11.6

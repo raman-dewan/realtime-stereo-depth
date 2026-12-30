@@ -1,0 +1,7 @@
+build*/
+data/
+__pycache__/
+.ruff_cache/
+/*.png
+/*.ply
+/*.pfm

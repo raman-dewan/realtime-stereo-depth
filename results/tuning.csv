@@ -1,0 +1,6 @@
+method,wrong_percent_on_tuning_scenes,settings
+this project,0.577,uniqueness=15 min_island=400 small_step=44 jump=96 jump_at_edge=48
+OpenCV HH,0.652,unique=15 speckle=400 block=1 p1=16 p2=32 cap=31
+OpenCV HH4,0.722,unique=10 speckle=400 block=1 p1=16 p2=32 cap=31
+OpenCV SGBM,0.974,unique=5 speckle=400 block=1 p1=16 p2=32 cap=31
+OpenCV 3WAY,0.667,unique=5 speckle=400 block=1 p1=16 p2=32 cap=31

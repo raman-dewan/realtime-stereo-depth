@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: GCC, compiler: g++, options: "" }
+          - { name: Clang, compiler: clang++, options: "" }
+          - { name: Memory check, compiler: g++, options: "-DCMAKE_BUILD_TYPE=Debug -DSTEREO_SANITIZE=address,undefined" }
+          - { name: Thread check, compiler: g++, options: "-DCMAKE_BUILD_TYPE=RelWithDebInfo -DSTEREO_SANITIZE=thread" }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: |
+          cmake -S . -B build -DCMAKE_CXX_COMPILER=${{ matrix.compiler }} -DSTEREO_WERROR=ON -DSTEREO_NATIVE=OFF ${{ matrix.options }}
+          cmake --build build -j
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
+
+  style:
+    name: Code style
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: clang-format --dry-run --Werror $(git ls-files 'src/*.cpp' 'include/*.hpp' 'apps/*.cpp' 'tests/*.cpp')
+      - run: pipx run ruff==0.17.8 check scripts && pipx run ruff==0.17.8 format --check scripts
